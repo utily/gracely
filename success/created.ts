@@ -1,7 +1,7 @@
 import { Result } from "../Result"
 
-export function created<T = any>(body: T): Result<T> & { body: T } {
-	return { status: 201, body }
+export function created<T = any>(body: T, eTag?: string): Result<T> & { body: T } {
+	return { status: 201, body, header: { eTag } }
 }
 export namespace created {
 	export function is(value: any): value is { status: 201; body: any } {

@@ -21,11 +21,14 @@ describe("redirect", () => {
 describe("success", () => {
 	it.each([
 		[gracely.success.ok("body", "etag"), gracely.success.ok.is],
-		[gracely.success.created("body"), gracely.success.created.is],
+		[gracely.success.created("body", "etag"), gracely.success.created.is],
 		[gracely.success.noContent(), gracely.success.noContent.is]
 	])("identifies success results", (value, is) => {
 		expect(is(value)).toBe(true)
 	})
+
+	it("creates success results with entity tags", () =>
+		expect(gracely.success.created("body", "etag")).toEqual({ status: 201, body: "body", header: { eTag: "etag" } }))
 
 	it("rejects unrelated success values", () => {
 		expect(gracely.success.ok.is(null)).toBe(false)
