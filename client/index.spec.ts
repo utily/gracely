@@ -33,6 +33,7 @@ describe("client", () => {
 		})
 	})
 	it.each([
+		[gracely.client.flawedContent(false), gracely.client.FlawedContent.is],
 		[gracely.client.flawedContent({ type: "test" }), gracely.client.FlawedContent.is],
 		[
 			gracely.client.flawedContent(
@@ -128,6 +129,11 @@ describe("client", () => {
 		})
 	})
 	it("unauthorized response options testing", () => {
+		expect(gracely.client.unauthorized("basic", null as any)).toEqual({
+			status: 401,
+			type: "not authorized",
+			header: { wwwAuthenticate: "Basic" }
+		})
 		expect(gracely.client.unauthorized("basic", { realm: "unicorn" })).toEqual({
 			status: 401,
 			type: "not authorized",
@@ -175,4 +181,67 @@ describe("client", () => {
 			reason: "2fa already configured"
 		})
 	})
+	it.each([
+		null,
+		{},
+		{ status: 413, type: "entity tag mismatch", content: { description: "description" } },
+		{ status: 412, type: "wrong", content: { description: "description" } },
+		{ status: 412, type: "entity tag mismatch", content: null },
+		{ status: 412, type: "entity tag mismatch", content: { description: 1 } },
+		{ status: 412, type: "entity tag mismatch", content: { description: "description" }, error: 1 },
+		{ status: 412, type: "entity tag mismatch", content: { description: "description" }, header: { eTag: 1 } }
+	])("entity tag mismatch rejects invalid values", value =>
+		expect(gracely.client.EntityTagMismatch.is(value)).toBe(false)
+	)
+	it.each([
+		null,
+		{},
+		{ status: 402, type: "forbidden" },
+		{ status: 403, type: "wrong" },
+		{ status: 403, type: "forbidden", reason: 1 },
+		{ status: 403, type: "forbidden", error: 1 },
+		{ status: 403, type: "forbidden", header: { eTag: 1 } }
+	])("forbidden rejects invalid values", value => expect(gracely.client.Forbidden.is(value)).toBe(false))
+	it.each([
+		null,
+		{},
+		{ status: 401, type: "missing header", content: { header: "If-Match", description: "description" } },
+		{ status: 400, type: "wrong", content: { header: "If-Match", description: "description" } },
+		{ status: 400, type: "missing header", content: null },
+		{ status: 400, type: "missing header", content: { header: 1, description: "description" } },
+		{ status: 400, type: "missing header", content: { header: "If-Match", description: 1 } },
+		{
+			status: 400,
+			type: "missing header",
+			content: { header: "If-Match", description: "description" },
+			header: { eTag: 1 }
+		}
+	])("missing header rejects invalid values", value => expect(gracely.client.MissingHeader.is(value)).toBe(false))
+	it.each([
+		null,
+		{},
+		{ status: 401, type: "malformed header", content: { header: "If-Match", description: "description" } },
+		{ status: 400, type: "wrong", content: { header: "If-Match", description: "description" } },
+		{ status: 400, type: "malformed header", content: null },
+		{ status: 400, type: "malformed header", content: { header: 1, description: "description" } },
+		{ status: 400, type: "malformed header", content: { header: "If-Match", description: 1 } },
+		{
+			status: 400,
+			type: "malformed header",
+			content: { header: "If-Match", description: "description" },
+			header: { eTag: 1 }
+		}
+	])("malformed header rejects invalid values", value => expect(gracely.client.MalformedHeader.is(value)).toBe(false))
+	it.each([
+		{ name: "null", value: null },
+		{ name: "empty object", value: {} },
+		{ name: "wrong status", value: { status: 402, type: "not authorized" } },
+		{ name: "wrong type", value: { status: 401, type: "wrong" } },
+		{ name: "invalid error", value: { status: 401, type: "not authorized", error: 1 } },
+		{ name: "string header", value: { status: 401, type: "not authorized", header: "basic" } },
+		{
+			name: "invalid authenticate header",
+			value: { status: 401, type: "not authorized", header: { wwwAuthenticate: 1 } }
+		}
+	])("unauthorized rejects $name", ({ value }) => expect(gracely.client.Unauthorized.is(value)).toBe(false))
 })

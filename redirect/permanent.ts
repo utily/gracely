@@ -5,6 +5,6 @@ export function permanent(location: string): Result & { location: string } {
 }
 export namespace permanent {
 	export function is(value: any): value is { status: 301; location: string } {
-		return Result.is(value) && value.status == 301
+		return typeof value == "object" && value != undefined && Result.is(value) && value.status == 301
 	}
 }

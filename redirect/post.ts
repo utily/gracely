@@ -16,6 +16,6 @@ export function post(location: string, data: { [property: string]: string }): Re
 }
 export namespace post {
 	export function is(value: any): value is { status: 200; location: string } {
-		return Result.is(value) && value.status == 200
+		return typeof value == "object" && value != undefined && Result.is(value) && value.status == 200
 	}
 }

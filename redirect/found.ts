@@ -5,6 +5,6 @@ export function found(location: string): Result & { location: string } {
 }
 export namespace found {
 	export function is(value: any): value is { status: 302; location: string } {
-		return Result.is(value) && value.status == 302
+		return typeof value == "object" && value != undefined && Result.is(value) && value.status == 302
 	}
 }

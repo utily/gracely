@@ -16,9 +16,11 @@ export namespace EntityTagMismatch {
 	export function is(value: any): value is EntityTagMismatch {
 		return (
 			typeof value == "object"
+			&& value != undefined
 			&& value.status == 412
 			&& value.type == "entity tag mismatch"
 			&& typeof value.content == "object"
+			&& value.content != undefined
 			&& typeof value.content.description == "string"
 			&& (value.error == undefined || typeof value.error == "string")
 			&& Result.is(value)

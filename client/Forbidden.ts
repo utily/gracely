@@ -16,6 +16,7 @@ export namespace Forbidden {
 	export function is(value: any): value is Forbidden {
 		return (
 			typeof value == "object"
+			&& value != undefined
 			&& value.status == 403
 			&& value.type == "forbidden"
 			&& (value.reason == undefined || typeof value.reason == "string")

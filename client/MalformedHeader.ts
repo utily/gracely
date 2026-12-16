@@ -16,9 +16,11 @@ export namespace MalformedHeader {
 	export function is(value: any): value is MalformedHeader {
 		return (
 			typeof value == "object"
+			&& value != undefined
 			&& value.status == 400
 			&& value.type == "malformed header"
 			&& typeof value.content == "object"
+			&& value.content != undefined
 			&& typeof value.content.header == "string"
 			&& typeof value.content.description == "string"
 			&& Result.is(value)

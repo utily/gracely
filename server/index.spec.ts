@@ -1,6 +1,13 @@
 import * as gracely from "../index"
 
 describe("server", () => {
+	it.each([
+		null,
+		{},
+		{ status: 501, type: "unknown error" },
+		{ status: 500, type: "wrong" },
+		{ status: 500, type: "unknown error", error: 1 }
+	])("unknown rejects invalid values", value => expect(gracely.server.Unknown.is(value)).toBe(false))
 	it("server errors create and is tests", () => {
 		expect(gracely.server.BackendFailure.is(gracely.server.backendFailure())).toBeTruthy()
 		expect(gracely.server.BackendFailure.is(gracely.server.backendFailure({ type: "test" }))).toBeTruthy()

@@ -16,9 +16,11 @@ export namespace MissingHeader {
 	export function is(value: any): value is MissingHeader {
 		return (
 			typeof value == "object"
+			&& value != undefined
 			&& value.status == 400
 			&& value.type == "missing header"
 			&& typeof value.content == "object"
+			&& value.content != undefined
 			&& typeof value.content.header == "string"
 			&& typeof value.content.description == "string"
 			&& Result.is(value)

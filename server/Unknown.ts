@@ -16,6 +16,7 @@ export namespace Unknown {
 	export function is(value: any): value is Unknown {
 		return (
 			typeof value == "object"
+			&& value != undefined
 			&& value.status == 500
 			&& value.type == "unknown error"
 			&& (value.error == undefined || typeof value.error == "string")

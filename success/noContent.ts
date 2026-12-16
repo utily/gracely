@@ -5,6 +5,6 @@ export function noContent(): Result<undefined> {
 }
 export namespace noContent {
 	export function is(value: any): value is { status: 204 } {
-		return Result.is(value) && value.status == 204
+		return typeof value == "object" && value != undefined && Result.is(value) && value.status == 204
 	}
 }

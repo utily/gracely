@@ -1,7 +1,7 @@
 export * as client from "./client"
 export { Error } from "./Error"
 export { Flaw } from "./Flaw"
-export * as redirect from "./redirect"
 export { Result } from "./Result"
+export * as redirect from "./redirect"
 export * as server from "./server"
 export * as success from "./success"

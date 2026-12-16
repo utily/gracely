@@ -17,6 +17,7 @@ export namespace FlawedContent {
 	export function is(value: any): value is FlawedContent {
 		return (
 			typeof value == "object"
+			&& value != undefined
 			&& value.status == 400
 			&& value.type == "flawed content"
 			&& (Flaw.is(value.content) || value.content === false)
